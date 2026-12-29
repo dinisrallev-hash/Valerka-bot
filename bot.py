@@ -25,6 +25,7 @@ PROMPT = """
 async def reply(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not update.message or not update.message.text:
         return
+            logging.info("ВАЛЕРКА ПОЛУЧИЛ СООБЩЕНИЕ")
 
     try:
         result = await ai.responses.create(
