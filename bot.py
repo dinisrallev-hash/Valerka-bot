@@ -48,7 +48,7 @@ async def reply(update: Update, context: ContextTypes.DEFAULT_TYPE):
 def main():
     app = (
         Application.builder()
-        .token(os.environ["TELEGRAM_TOKEN"])
+        token = "".join(os.environ["TELEGRAM_TOKEN"].split())
         .build()
     )
 
