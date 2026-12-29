@@ -63,4 +63,4 @@ def main():
         MessageHandler(filters.TEXT & ~filters.COMMAND, reply)
     )
 
-    app.run_polling()
+    app.run_polling(drop_pending_updates=False)
