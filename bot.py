@@ -45,10 +45,13 @@ async def reply(update: Update, context: ContextTypes.DEFAULT_TYPE):
             "Брат, у меня небольшая техническая заминка. Попробуй чуть позже."
         )
 
+
 def main():
+    token = "".join(os.environ["TELEGRAM_TOKEN"].split())
+
     app = (
         Application.builder()
-        token = "".join(os.environ["TELEGRAM_TOKEN"].split())
+        .token(token)
         .build()
     )
 
@@ -57,6 +60,3 @@ def main():
     )
 
     app.run_polling()
-
-if __name__ == "__main__":
-    main()
