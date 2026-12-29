@@ -23,9 +23,10 @@ PROMPT = """
 """
 
 async def reply(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    logging.info("ВАЛЕРКА ПОЛУЧИЛ СООБЩЕНИЕ")
+
     if not update.message or not update.message.text:
         return
-            logging.info("ВАЛЕРКА ПОЛУЧИЛ СООБЩЕНИЕ")
 
     try:
         result = await ai.responses.create(
@@ -35,16 +36,18 @@ async def reply(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
 
         answer = result.output_text.strip()
+
         if answer:
             await update.message.reply_text(answer[:4000])
         else:
-            await update.message.reply_text("Брат, что-то задумался 😁 Напиши ещё раз.")
+            await update.message.reply_text("Брат, задумался 😁")
 
     except Exception:
         logging.exception("Ошибка ответа")
         await update.message.reply_text(
-            "Брат, у меня небольшая техническая заминка. Попробуй чуть позже."
+            "Брат, у меня техническая заминка. Попробуй позже."
         )
+
 
 
 def main():
