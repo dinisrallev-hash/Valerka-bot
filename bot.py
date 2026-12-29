@@ -64,3 +64,5 @@ def main():
     )
 
     app.run_polling(drop_pending_updates=False)
+if __name__ == "__main__":
+    main()
